@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Control inmótico · Cooperativa Eléctrica Los Aromos</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<header class="barra">
+  <div class="barra-titulo">
+    <strong>Cooperativa Eléctrica Los Aromos</strong>
+    <span>Sistema de control inmótico · Oficina central</span>
+  </div>
+  <div class="barra-estado">
+    <span class="led" id="led"></span>
+    <span id="estadoTxt">Sistema normal</span>
+    <span class="sep"></span>
+    <span>Modo simulación</span>
+  </div>
+</header>
+
+<div id="alerta" role="alert"></div>
+
+<main class="disposicion">
+
+  <section class="panel" id="panelPlano">
+    <h2>Planta general</h2>
+    <div class="herramientas">
+      <button class="principal" id="btnCerrar">Cerrar oficina</button>
+      <button id="btnReunion">Modo reunión</button>
+      <button id="btnSvg">Descargar plano (SVG)</button>
+      <label class="opcion"><input type="checkbox" id="chkCodigos"> Mostrar códigos</label>
+    </div>
+    <svg id="plano" viewBox="-52 -52 1012 812" role="img" aria-label="Plano de planta de la oficina con los objetos del sistema inmótico"></svg>
+    <ul class="leyenda">
+      <li><i class="s lum"></i>Luminaria (amarilla encendida, gris apagada)</li>
+      <li><i class="s pir"></i>Sensor de presencia</li>
+      <li><i class="s tem"></i>Sensor de temperatura</li>
+      <li><i class="s aac"></i>Aire acondicionado</li>
+      <li><i class="s lac"></i>Lector de acceso</li>
+      <li><i class="s tab"></i>Tablero con medidor</li>
+    </ul>
+  </section>
+
+  <aside class="columna">
+    <section class="panel">
+      <h2>Indicadores</h2>
+      <div class="lecturas">
+        <div class="lectura"><span class="etq">Luces encendidas</span><span class="valor"><b id="kLuces">00</b> / 10</span></div>
+        <div class="lectura"><span class="etq">Aires encendidos</span><span class="valor"><b id="kAires">0</b> / 2</span></div>
+        <div class="lectura potencia" id="kPotBox">
+          <span class="etq">Potencia total</span>
+          <span class="valor"><b id="kPot">0</b><small>W</small></span>
+          <div class="medidor"><div class="relleno" id="kBarra"></div><div class="limite"></div></div>
+          <div class="escala"><span>0</span><span class="lim">Límite 2.000 W</span><span>3.000</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="ficha" aria-live="polite">
+      <h2>Ficha técnica</h2>
+      <div id="fichaCuerpo" class="vacio">Seleccione un objeto del plano para ver su ficha.</div>
+    </section>
+  </aside>
+
+  <section class="panel">
+    <h2>Potencia actual por recinto (W)</h2>
+    <div class="grafico"><canvas id="cBarras"></canvas></div>
+  </section>
+  <section class="panel">
+    <h2>Consumo simulado del día (kWh por hora)</h2>
+    <div class="grafico"><canvas id="cLinea"></canvas></div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <span id="pieTxt"></span>
+  <span>Los estados y consumos son simulados</span>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/plano.js"></script>
+<script src="js/graficos.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
